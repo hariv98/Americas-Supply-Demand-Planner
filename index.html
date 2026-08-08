@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hari Prasad Venkataramani — Demand & Supply Planning</title>
+<meta name="description" content="Portfolio of Hari Prasad Venkataramani — Industrial Engineer specialising in demand forecasting, supply planning, and capacity planning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F4F5F7;
+    --surface: #FFFFFF;
+    --ink: #14161A;          /* sidebar + headings */
+    --ink-soft: #2B2F36;
+    --text: #1B1E24;         /* 14.8:1 on --bg */
+    --muted: #565D68;        /* 6.4:1 on --bg */
+    --accent: #0B5FD1;       /* 6.2:1 on white */
+    --accent-deep: #08419A;
+    --accent-pale: #E7EFFC;
+    --signal: #A8500A;       /* data highlight, 5.4:1 on white */
+    --border: #D5D9E0;
+    --on-dark: #FFFFFF;
+    --on-dark-soft: #A8B0BD; /* 7.4:1 on --ink */
+    --on-dark-faint: #79818E;/* 4.6:1 on --ink */
+    --font-display: 'Archivo', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --sidebar-w: 252px;
+    --ease: 0.2s ease;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  /* ── SIDEBAR ───────────────────────────────── */
+  .sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: var(--ink);
+    display: flex; flex-direction: column;
+    padding: 2.25rem 1.5rem;
+    z-index: 100; overflow-y: auto;
+  }
+  .sidebar-name {
+    font-family: var(--font-display); font-size: 0.84rem; font-weight: 700;
+    color: var(--on-dark); letter-spacing: 0.06em; text-transform: uppercase;
+    line-height: 1.35; margin-bottom: 0.35rem;
+  }
+  .sidebar-role {
+    font-family: var(--font-mono); font-size: 0.62rem;
+    color: var(--on-dark-soft); line-height: 1.6; margin-bottom: 0.9rem;
+  }
+  .sidebar-links {
+    display: flex; gap: 0.75rem; margin-bottom: 1.75rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid #2C313A;
+  }
+  .sidebar-link {
+    font-family: var(--font-mono); font-size: 0.6rem; color: var(--on-dark-soft);
+    text-decoration: none; letter-spacing: 0.05em; transition: color var(--ease);
+  }
+  .sidebar-link:hover, .sidebar-link:focus-visible { color: #6FA8FF; }
+
+  .nav-group-label {
+    font-family: var(--font-mono); font-size: 0.58rem; color: var(--on-dark-faint);
+    letter-spacing: 0.16em; text-transform: uppercase; margin: 1.35rem 0 0.55rem;
+  }
+  .nav-link {
+    display: flex; align-items: baseline; gap: 0.6rem;
+    font-size: 0.79rem; color: var(--on-dark-soft); text-decoration: none;
+    padding: 0.3rem 0.5rem 0.3rem 0.4rem; border-radius: 4px;
+    border-left: 2px solid transparent; transition: all var(--ease);
+  }
+  .nav-link:hover, .nav-link:focus-visible { color: var(--on-dark); background: #21262E; }
+  .nav-link.active { color: var(--on-dark); border-left-color: #6FA8FF; background: #21262E; }
+  .nav-num { font-family: var(--font-mono); font-size: 0.6rem; color: var(--on-dark-faint); }
+  .nav-link.active .nav-num { color: #6FA8FF; }
+
+  .sidebar-footer {
+    margin-top: auto; padding-top: 1.5rem; border-top: 1px solid #2C313A;
+    font-family: var(--font-mono); font-size: 0.56rem; color: var(--on-dark-faint);
+    letter-spacing: 0.08em; line-height: 1.8;
+  }
+
+  /* ── MOBILE BAR ────────────────────────────── */
+  .mobile-bar {
+    display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: var(--ink); padding: 0.85rem 1.1rem;
+    align-items: center; justify-content: space-between;
+  }
+  .mobile-name {
+    font-family: var(--font-display); font-size: 0.75rem; font-weight: 700;
+    color: var(--on-dark); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .mobile-menu-btn {
+    background: none; border: 1px solid #3A4150; color: var(--on-dark);
+    font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em;
+    padding: 0.35rem 0.7rem; border-radius: 4px; cursor: pointer;
+  }
+  .mobile-nav {
+    display: none; position: fixed; top: 46px; left: 0; right: 0; bottom: 0;
+    background: var(--ink); z-index: 199; padding: 1.25rem; overflow-y: auto;
+  }
+  .mobile-nav.open { display: block; }
+
+  /* ── MAIN ──────────────────────────────────── */
+  .main { margin-left: var(--sidebar-w); }
+  .section { padding: 4.5rem 3.5rem; max-width: 980px; border-bottom: 1px solid var(--border); }
+
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.66rem; color: var(--accent);
+    letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.9rem;
+  }
+  h2 {
+    font-family: var(--font-display); font-size: clamp(1.65rem, 3vw, 2.2rem);
+    font-weight: 600; color: var(--ink); line-height: 1.15;
+    letter-spacing: -0.02em; margin-bottom: 1.5rem;
+  }
+  h3 {
+    font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.35rem; letter-spacing: -0.01em;
+  }
+  .section p { margin-bottom: 1.05rem; max-width: 68ch; }
+  .lead { font-size: 1.06rem; color: var(--ink-soft); }
+
+  /* ── HERO ──────────────────────────────────── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 4.5rem 3.5rem; background: var(--surface);
+    border-bottom: 1px solid var(--border); max-width: none;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent);
+    letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.4rem;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 4.1rem); font-weight: 700; color: var(--ink);
+    line-height: 1.02; letter-spacing: -0.035em; margin-bottom: 1.1rem;
+  }
+  .hero-name span { display: block; color: var(--accent); }
+  .hero-subtitle {
+    font-size: 1rem; color: var(--muted); margin-bottom: 2.5rem; max-width: 60ch;
+  }
+
+  /* signature: forecast-to-plan chart */
+  .forecast {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.4rem 1.5rem 1.1rem; max-width: 660px;
+    margin-bottom: 2.5rem;
+  }
+  .forecast-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem;
+  }
+  .forecast-title {
+    font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .forecast-key { display: flex; gap: 1.1rem; font-family: var(--font-mono); font-size: 0.58rem; color: var(--muted); }
+  .key-mark { display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 0.35rem; }
+  .key-actual { background: var(--ink); }
+  .key-forecast { background: var(--accent); }
+  .key-plan { background: var(--signal); }
+  .forecast svg { display: block; width: 100%; height: auto; }
+  .draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.6s ease forwards; }
+  .draw-2 { animation-delay: 0.5s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .forecast-note {
+    font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem; line-height: 1.6;
+  }
+
+  /* spec card */
+  .spec-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.5rem 1.6rem; max-width: 660px;
+  }
+  .spec-header {
+    font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 1rem;
+  }
+  .spec-row {
+    display: flex; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--border);
+    font-size: 0.86rem;
+  }
+  .spec-row:first-of-type { border-top: none; }
+  .spec-k {
+    font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.08em; min-width: 132px; padding-top: 0.15rem;
+  }
+  .spec-v { color: var(--text); font-weight: 500; }
+
+  /* ── TIMELINE ──────────────────────────────── */
+  .timeline { border-left: 2px solid var(--border); padding-left: 1.6rem; margin-top: 0.5rem; }
+  .tl-item { position: relative; padding-bottom: 1.6rem; }
+  .tl-item::before {
+    content: ''; position: absolute; left: -2.05rem; top: 0.55rem;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--accent);
+  }
+  .tl-item.now::before { background: var(--accent); }
+  .tl-when {
+    font-family: var(--font-mono); font-size: 0.64rem; color: var(--muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .tl-what { font-family: var(--font-display); font-weight: 600; color: var(--ink); font-size: 0.98rem; }
+  .tl-where { font-size: 0.87rem; color: var(--ink-soft); }
+  .tl-detail { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── PROJECT BLOCKS ────────────────────────── */
+  .context {
+    background: var(--accent-pale); border-left: 3px solid var(--accent);
+    padding: 1.1rem 1.3rem; border-radius: 0 6px 6px 0; margin-bottom: 1.8rem;
+  }
+  .context .label {
+    font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.4rem;
+  }
+  .context p { margin-bottom: 0; color: var(--ink-soft); font-size: 0.93rem; }
+
+  .block {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 1.15rem 1.3rem; margin-bottom: 0.85rem;
+  }
+  .block p { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0; }
+
+  .demonstrates {
+    border-top: 2px solid var(--ink); padding-top: 0.9rem; margin-top: 1.6rem;
+    font-size: 0.89rem; color: var(--ink-soft);
+  }
+  .demonstrates strong { font-family: var(--font-display); color: var(--ink); }
+
+  .metrics { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.6rem; }
+  .metric {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.7rem 1rem; min-width: 118px;
+  }
+  .metric-v {
+    font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+    color: var(--signal); line-height: 1.1;
+  }
+  .metric-k {
+    font-family: var(--font-mono); font-size: 0.58rem; color: var(--muted);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem;
+  }
+
+  /* ── TOOLKIT ───────────────────────────────── */
+  .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); gap: 1.1rem; }
+  .tool-cat {
+    font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent-deep); margin-bottom: 0.7rem;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tag {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+    padding: 0.25rem 0.6rem; font-size: 0.79rem; color: var(--ink-soft);
+  }
+
+  /* ── CLOSING ───────────────────────────────── */
+  .closing { background: var(--ink); border-bottom: none; max-width: none; }
+  .closing h2, .closing .lead { color: var(--on-dark); }
+  .closing p { color: var(--on-dark-soft); }
+  .closing .eyebrow { color: #6FA8FF; }
+  .closing strong { color: var(--on-dark); }
+  .pull {
+    border-left: 3px solid #6FA8FF; padding-left: 1.2rem; margin: 1.6rem 0;
+    font-family: var(--font-display); font-size: 1.12rem; color: var(--on-dark);
+    line-height: 1.5;
+  }
+  .contact-row {
+    display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.2rem;
+    padding-top: 1.5rem; border-top: 1px solid #2C313A;
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em;
+  }
+  .contact-row a { color: #6FA8FF; text-decoration: none; }
+  .contact-row a:hover { text-decoration: underline; }
+
+  .page-foot {
+    margin-left: var(--sidebar-w); padding: 1.5rem 3.5rem; background: var(--ink);
+    font-family: var(--font-mono); font-size: 0.58rem; color: var(--on-dark-faint);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── RESPONSIVE ────────────────────────────── */
+  @media (max-width: 860px) {
+    .sidebar { display: none; }
+    .mobile-bar { display: flex; }
+    .main, .page-foot { margin-left: 0; }
+    .main { padding-top: 46px; }
+    .section, .hero { padding: 3rem 1.4rem; }
+    .page-foot { padding: 1.5rem 1.4rem; }
+    .spec-k { min-width: 108px; }
+    .spec-row { flex-direction: column; gap: 0.15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .draw { animation: none; stroke-dashoffset: 0; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE -->
+<div class="mobile-bar">
+  <div class="mobile-name">Hari Prasad V.</div>
+  <button class="mobile-menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">MENU</button>
+</div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Section navigation">
+  <a class="nav-link" href="#philosophy"><span class="nav-num">01</span> How I Plan</a>
+  <a class="nav-link" href="#journey"><span class="nav-num">02</span> Journey</a>
+  <a class="nav-link" href="#forecasting"><span class="nav-num">03</span> Forecast to Plan</a>
+  <a class="nav-link" href="#pricing"><span class="nav-num">04</span> Price &amp; Demand</a>
+  <a class="nav-link" href="#global"><span class="nav-num">05</span> Multi-Region Supply</a>
+  <a class="nav-link" href="#executive"><span class="nav-num">06</span> Planning for Leaders</a>
+  <a class="nav-link" href="#toolkit"><span class="nav-num">07</span> Toolkit</a>
+  <a class="nav-link" href="#apple"><span class="nav-num">08</span> Why Apple</a>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-name">Hari Prasad<br>Venkataramani</div>
+  <div class="sidebar-role">Industrial Engineer<br>Demand &amp; Supply Planning</div>
+  <div class="sidebar-links">
+    <a class="sidebar-link" href="mailto:hvenkat3@ncsu.edu">EMAIL ↗</a>
+    <a class="sidebar-link" href="https://linkedin.com/in/vhari98" target="_blank" rel="noopener">LINKEDIN ↗</a>
+  </div>
+  <nav aria-label="Section navigation">
+    <div class="nav-group-label">Approach</div>
+    <a class="nav-link" href="#philosophy"><span class="nav-num">01</span> How I Plan</a>
+    <a class="nav-link" href="#journey"><span class="nav-num">02</span> Journey</a>
+    <div class="nav-group-label">Work</div>
+    <a class="nav-link" href="#forecasting"><span class="nav-num">03</span> Forecast to Plan</a>
+    <a class="nav-link" href="#pricing"><span class="nav-num">04</span> Price &amp; Demand</a>
+    <a class="nav-link" href="#global"><span class="nav-num">05</span> Multi-Region Supply</a>
+    <a class="nav-link" href="#executive"><span class="nav-num">06</span> Planning for Leaders</a>
+    <div class="nav-group-label">Background</div>
+    <a class="nav-link" href="#toolkit"><span class="nav-num">07</span> Toolkit</a>
+    <div class="nav-group-label">Application</div>
+    <a class="nav-link" href="#apple"><span class="nav-num">08</span> Why Apple</a>
+  </nav>
+  <div class="sidebar-footer">
+    From Forecast<br>To Plan<br>Portfolio · 2026
+  </div>
+</aside>
+
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-eyebrow">Portfolio — Supply Demand Planner, AMR Operations</div>
+    <h1 class="hero-name">From Forecast<span>To Plan</span></h1>
+    <p class="hero-subtitle">Hari Prasad Venkataramani &nbsp;·&nbsp; Industrial Engineer &nbsp;·&nbsp; Demand Forecasting, Supply &amp; Capacity Planning</p>
+
+    <div class="forecast">
+      <div class="forecast-head">
+        <div class="forecast-title">The work, in one picture</div>
+        <div class="forecast-key">
+          <span><span class="key-mark key-actual"></span>History</span>
+          <span><span class="key-mark key-forecast"></span>Forecast</span>
+          <span><span class="key-mark key-plan"></span>Capacity plan</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 640 190" role="img" aria-label="A demand history line continuing into a forecast range, with a stepped capacity plan built to meet it.">
+        <line x1="40" y1="160" x2="620" y2="160" stroke="#D5D9E0" stroke-width="1"/>
+        <line x1="40" y1="20" x2="40" y2="160" stroke="#D5D9E0" stroke-width="1"/>
+        <line x1="330" y1="20" x2="330" y2="160" stroke="#D5D9E0" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="336" y="32" font-family="JetBrains Mono, monospace" font-size="10" fill="#565D68">forecast horizon</text>
+
+        <!-- uncertainty band -->
+        <path d="M330 108 L400 96 L470 82 L540 66 L610 48 L610 88 L540 104 L470 116 L400 126 L330 128 Z"
+              fill="#0B5FD1" opacity="0.10"/>
+
+        <!-- capacity plan steps -->
+        <path d="M330 122 L400 122 L400 106 L470 106 L470 88 L540 88 L540 66 L620 66"
+              fill="none" stroke="#A8500A" stroke-width="2" stroke-dasharray="6 3"/>
+
+        <!-- history -->
+        <polyline class="draw" points="40,140 88,128 136,136 184,118 232,124 280,110 330,118"
+                  fill="none" stroke="#14161A" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- forecast -->
+        <polyline class="draw draw-2" points="330,118 400,111 470,99 540,85 610,68"
+                  fill="none" stroke="#0B5FD1" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="330" cy="118" r="4" fill="#0B5FD1"/>
+      </svg>
+      <p class="forecast-note">Every planning role lives in this gap: a signal that is never certain, and a plan that has to be committed anyway. My academic and professional work sits on both sides of that dotted line.</p>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-header">◆ Candidate Summary ─────────────────────</div>
+      <div class="spec-row"><div class="spec-k">Discipline</div><div class="spec-v">Industrial Engineering (M.S., NC State, 2026)</div></div>
+      <div class="spec-row"><div class="spec-k">Foundation</div><div class="spec-v">Mechanical Engineering (B.Tech, SRM)</div></div>
+      <div class="spec-row"><div class="spec-k">Focus</div><div class="spec-v">Demand forecasting · Supply &amp; capacity planning · Decision analytics</div></div>
+      <div class="spec-row"><div class="spec-k">Experience</div><div class="spec-v">5+ years across India &amp; USA</div></div>
+      <div class="spec-row"><div class="spec-k">Location</div><div class="spec-v">Houston, TX · Open to relocation</div></div>
+      <div class="spec-row"><div class="spec-k">Target role</div><div class="spec-v">Supply Demand Planner, AMR Operations (200676409)</div></div>
+    </div>
+  </section>
+
+  <!-- 01 PHILOSOPHY -->
+  <section class="section" id="philosophy">
+    <div class="eyebrow">01 · How I Plan</div>
+    <h2>A Forecast Is a Decision, Not a Number</h2>
+    <p class="lead">I came to Industrial Engineering through Mechanical Engineering, and that path shapes how I read a demand signal.</p>
+    <p>Before I studied systems, I studied components — drawings, specifications, tolerances, the physical constraints that decide whether something works. That training left me suspicious of numbers presented without their constraints. A forecast that ignores what the line can actually build, or what the channel can actually absorb, isn't a plan. It's an opinion with decimals.</p>
+    <p>So I try to work in both directions at once. Downstream: what is demand actually doing, and what is driving it — price, timing, seasonality, or something we haven't isolated yet? Upstream: what does capacity, lead time, and inventory position allow us to commit to? The planner's job lives where those two meet, and the answer is rarely the number either side wanted.</p>
+    <p>The second thing I've learned is that a plan nobody trusts doesn't get executed. At Wells Fargo I built the reporting leadership actually used to make capacity calls, and the hard part was never the modeling — it was making the logic legible enough that people would act on it under time pressure.</p>
+    <p><strong>The question I keep coming back to:</strong> what would have to be true for this forecast to be wrong, and what does it cost us if it is?</p>
+  </section>
+
+  <!-- 02 JOURNEY -->
+  <section class="section" id="journey">
+    <div class="eyebrow">02 · Journey</div>
+    <h2>From Components to Demand Signals</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-when">2016 – 2020</div>
+        <div class="tl-what">B.Tech, Mechanical Engineering</div>
+        <div class="tl-where">SRM Institute of Science and Technology, India</div>
+        <div class="tl-detail">Technical drawings · Component specifications · Physical constraints</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2020</div>
+        <div class="tl-what">Operations Executive</div>
+        <div class="tl-where">MyCaptain — India</div>
+        <div class="tl-detail">Recruiting and training cycles · Excel and HubSpot operational reporting</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2020 – 2022</div>
+        <div class="tl-what">Analyst, Operations &amp; Asset Management</div>
+        <div class="tl-where">Deloitte</div>
+        <div class="tl-detail">1,500+ assets · Inventory, capacity and resource planning · Netherlands, UK, Switzerland · &gt;98% SLA</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2022 – 2024</div>
+        <div class="tl-what">Business Execution Associate, Corporate Risk</div>
+        <div class="tl-where">Wells Fargo</div>
+        <div class="tl-detail">18 programs, 6 products · Workload forecasts for leadership · 60+ SOPs</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2024 – 2026</div>
+        <div class="tl-what">M.S., Industrial Engineering</div>
+        <div class="tl-where">NC State University</div>
+        <div class="tl-detail">Supply chain economics · Factory Physics · Production &amp; capacity planning · Operations research</div>
+      </div>
+      <div class="tl-item now">
+        <div class="tl-when">2025 – 2026</div>
+        <div class="tl-what">Operations &amp; Process Analyst</div>
+        <div class="tl-where">ClearPath Automotive</div>
+        <div class="tl-detail">Pricing and demand analysis · Sell-through and days-on-lot · ~17% lift in average sale price</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 FORECASTING -->
+  <section class="section" id="forecasting">
+    <div class="eyebrow">03 · Featured Work</div>
+    <h2>Forecast to Capacity Plan</h2>
+    <p class="lead">Two projects that together cover the full path this role runs: build the forecast, then turn it into something the operation can commit to.</p>
+
+    <div class="context">
+      <div class="label">Why these two</div>
+      <p>A forecasting model that stops at an accuracy score doesn't help anyone decide anything. I deliberately built the second half — the translation into production, inventory, and capacity under real constraints — because that's where a plan becomes actionable.</p>
+    </div>
+
+    <h3>Statistical Demand Forecasting</h3>
+    <div class="block">
+      <p><strong>Model selection under comparison.</strong> Built an XGBoost demand forecasting model on historical operational data, benchmarked against Linear Regression, Random Forest, and SVR through GridSearchCV with 5-fold cross-validation — so the chosen model was defensible rather than assumed.</p>
+    </div>
+    <div class="block">
+      <p><strong>Understanding the drivers, not just the fit.</strong> Feature engineering, missing-value imputation, and SHAP analysis to identify what was actually moving demand. Knowing which drivers carry the forecast is what lets you say something useful when the forecast starts to miss.</p>
+    </div>
+
+    <h3 style="margin-top:1.6rem">Capacity &amp; Resource Optimization</h3>
+    <div class="block">
+      <p><strong>Forecast into executable plan.</strong> A multi-period mixed-integer optimization model in GAMS translating demand forecasts into production, inventory, and capacity plans while minimizing labor and operating costs.</p>
+    </div>
+    <div class="block">
+      <p><strong>Scenarios, because one plan is never enough.</strong> Evaluated multiple planning scenarios to quantify cost and service trade-offs under varying demand and capacity constraints — the same structure a contingency plan takes when supply moves unexpectedly.</p>
+    </div>
+
+    <div class="demonstrates">
+      <strong>What this demonstrates:</strong> Statistical forecasting with defensible model selection. Driver analysis, not black-box output. Optimization that converts a forecast into production, inventory, and capacity commitments. Scenario thinking under constraint.
+    </div>
+  </section>
+
+  <!-- 04 PRICING -->
+  <section class="section" id="pricing">
+    <div class="eyebrow">04 · Featured Project</div>
+    <h2>Price, Demand, and Sell-Through</h2>
+    <p class="lead">ClearPath Automotive — where the demand signal had a price attached to it.</p>
+
+    <div class="metrics">
+      <div class="metric"><div class="metric-v">100+</div><div class="metric-k">Units / cycle</div></div>
+      <div class="metric"><div class="metric-v">~17%</div><div class="metric-k">Avg. sale price lift</div></div>
+    </div>
+
+    <div class="context">
+      <div class="label">Context</div>
+      <p>Every unit carried an independent pricing decision with a direct financial consequence, and no existing system to lean on. Price too high and it sat, aging and costing money. Price too low and margin walked out the door. The only way through was to understand how price positioning actually moved sell-through.</p>
+    </div>
+
+    <div class="block">
+      <p><strong>Price-to-volume analysis.</strong> Analyzed pricing and demand trends across 100+ vehicles per operational cycle, evaluating how price positioning affected sell-through and days-on-lot — and using that relationship to inform both pricing and inventory release timing.</p>
+    </div>
+    <div class="block">
+      <p><strong>Planning visibility.</strong> Built Excel dashboards tracking demand trends, auction sell-through, inventory movement, and operational KPIs. These informed planning decisions that contributed to increasing average vehicle sale price by approximately 17%.</p>
+    </div>
+    <div class="block">
+      <p><strong>Standardized the reporting layer.</strong> Turned ad-hoc analysis into repeatable operational reporting, improving planning visibility and decision support for executive leadership.</p>
+    </div>
+
+    <div class="demonstrates">
+      <strong>What this demonstrates:</strong> Working knowledge of how price positioning moves volume and aging — the practical form of elasticity thinking. Comfort making commercial calls with incomplete information, and turning them into a repeatable process.
+    </div>
+  </section>
+
+  <!-- 05 GLOBAL -->
+  <section class="section" id="global">
+    <div class="eyebrow">05 · Supporting Project</div>
+    <h2>Multi-Region Supply &amp; Inventory Operations</h2>
+    <p class="lead">Deloitte — planning and inventory continuity across a matrixed, multi-country organization.</p>
+
+    <div class="metrics">
+      <div class="metric"><div class="metric-v">1,500+</div><div class="metric-k">Assets managed</div></div>
+      <div class="metric"><div class="metric-v">&gt;98%</div><div class="metric-k">SLA compliance</div></div>
+      <div class="metric"><div class="metric-v">3</div><div class="metric-k">Countries coordinated</div></div>
+    </div>
+
+    <div class="context">
+      <div class="label">Context</div>
+      <p>Inventory moving continuously across regions, with demand arriving from teams who knew what they wanted but not always what they needed. The operational questions never stopped, and the answers had to hold across time zones and local constraints.</p>
+    </div>
+
+    <div class="block">
+      <p><strong>Planning analyses.</strong> Performed inventory, capacity, and resource planning analyses supporting supply planning and operational continuity across global teams.</p>
+    </div>
+    <div class="block">
+      <p><strong>Lifecycle inventory at volume.</strong> Managed lifecycle inventory for 1,500+ assets, coordinating procurement, supplier collaboration, inventory control, and reconciliation across multiple regions.</p>
+    </div>
+    <div class="block">
+      <p><strong>Cross-border coordination.</strong> Worked with stakeholders across the Netherlands, UK, and Switzerland — navigating differing requirements, communication gaps, and time zones to keep supply moving.</p>
+    </div>
+    <div class="block">
+      <p><strong>Service held under pressure.</strong> Maintained greater than 98% SLA compliance by monitoring performance, resolving supply and inventory issues, and escalating risk early with suppliers and cross-functional stakeholders.</p>
+    </div>
+
+    <div class="demonstrates">
+      <strong>What this demonstrates:</strong> Operating inside a matrixed global organization. Supplier collaboration and inventory control at volume. Holding a service commitment while conditions move underneath it.
+    </div>
+  </section>
+
+  <!-- 06 EXECUTIVE -->
+  <section class="section" id="executive">
+    <div class="eyebrow">06 · Supporting Project</div>
+    <h2>Making Plans Legible to Leadership</h2>
+    <p class="lead">Wells Fargo, Corporate Risk — forecasting and reporting that decisions were actually made from.</p>
+
+    <div class="metrics">
+      <div class="metric"><div class="metric-v">18</div><div class="metric-k">Programs</div></div>
+      <div class="metric"><div class="metric-v">6</div><div class="metric-k">Products</div></div>
+      <div class="metric"><div class="metric-v">60+</div><div class="metric-k">SOPs authored</div></div>
+    </div>
+
+    <div class="block">
+      <p><strong>Reporting that carried decisions.</strong> Built and presented Power BI, Tableau, and Excel dashboards covering workload forecasts, business performance metrics, and operational health — used by leadership as the recurring basis for capacity and prioritization calls.</p>
+    </div>
+    <div class="block">
+      <p><strong>Root cause across a wide surface.</strong> Ran root-cause analysis across 18 programs and 6 products, identifying operational risks and driving corrective actions with cross-functional owners who didn't report to me.</p>
+    </div>
+    <div class="block">
+      <p><strong>Process re-engineering that stuck.</strong> Re-engineered operational processes and authored 60+ standard operating procedures across approximately 60 processes, improving execution consistency and reducing operational risk.</p>
+    </div>
+
+    <div class="demonstrates">
+      <strong>What this demonstrates:</strong> Building the forecast <em>and</em> the case for it. Influence without authority in a cross-functional structure. Business process re-engineering carried from problem through to documented, adopted practice.
+    </div>
+  </section>
+
+  <!-- 07 TOOLKIT -->
+  <section class="section" id="toolkit">
+    <div class="eyebrow">07 · Toolkit</div>
+    <h2>Skills &amp; Tools</h2>
+    <div class="tool-grid">
+      <div>
+        <div class="tool-cat">Planning</div>
+        <div class="tags">
+          <span class="tag">Demand forecasting</span><span class="tag">Statistical forecasting</span>
+          <span class="tag">Supply planning</span><span class="tag">Capacity planning</span>
+          <span class="tag">Inventory planning</span><span class="tag">Scenario &amp; contingency planning</span>
+          <span class="tag">Supplier collaboration</span>
+        </div>
+      </div>
+      <div>
+        <div class="tool-cat">Modeling</div>
+        <div class="tags">
+          <span class="tag">XGBoost</span><span class="tag">Random Forest</span><span class="tag">SVR</span>
+          <span class="tag">SHAP analysis</span><span class="tag">Mixed-integer optimization</span>
+          <span class="tag">GAMS</span><span class="tag">Decision analysis</span>
+        </div>
+      </div>
+      <div>
+        <div class="tool-cat">Analytics &amp; Tools</div>
+        <div class="tags">
+          <span class="tag">Excel (VBA, XLOOKUP)</span><span class="tag">SQL</span><span class="tag">Python</span>
+          <span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">Power BI</span>
+          <span class="tag">Tableau</span><span class="tag">SAS</span>
+        </div>
+      </div>
+      <div>
+        <div class="tool-cat">Operations Excellence</div>
+        <div class="tags">
+          <span class="tag">Factory Physics</span><span class="tag">Lean / JIT</span>
+          <span class="tag">Six Sigma (DMAIC)</span><span class="tag">Root-cause analysis</span>
+          <span class="tag">Process re-engineering</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 WHY APPLE -->
+  <section class="section closing" id="apple">
+    <div class="eyebrow">08 · Application</div>
+    <h2>Why This Role</h2>
+    <p class="lead">The posting asks a specific question: can you own a demand and supply plan end to end, defend it to people who will push back, and hold it together when conditions move?</p>
+    <p>That's the work I've been building toward. My M.S. was chosen around it, and the two projects above exist because I wanted the whole path — signal to model to committed plan — not just the modeling half.</p>
+
+    <div class="pull">I want to be direct about what I haven't done yet.</div>
+
+    <p>I have not owned allocation across retail, e-commerce, reseller, and education channels, and I have not run a new product introduction at Apple's scale. Those are real gaps and I'd rather name them than have them discovered.</p>
+    <p>What I bring instead is the underlying discipline and a pattern of learning unfamiliar operating environments quickly. At Deloitte I held above 98% service compliance across three countries in a matrixed structure. At Wells Fargo I built the reporting leadership used for capacity decisions across 18 programs. At ClearPath I learned how price moves volume by making the calls and living with the results. <strong>My plan for the first months is straightforward: learn the channel and NPI mechanics from the people who run them, and contribute early where forecasting, optimization, and process re-engineering transfer immediately.</strong></p>
+    <p>Apple's supply chain operates at a scale where being approximately right on the wrong question is expensive. That's exactly the kind of problem I want to spend my time on.</p>
+
+    <div class="contact-row">
+      <span>HOUSTON, TX</span>
+      <a href="mailto:hvenkat3@ncsu.edu">hvenkat3@ncsu.edu</a>
+      <a href="tel:9843792299">984-379-2299</a>
+      <a href="https://linkedin.com/in/vhari98" target="_blank" rel="noopener">linkedin.com/in/vhari98</a>
+    </div>
+  </section>
+</main>
+
+<div class="page-foot">HARI PRASAD VENKATARAMANI &nbsp;·&nbsp; INDUSTRIAL ENGINEER &nbsp;·&nbsp; PORTFOLIO 2026</div>
+
+<script>
+  // mobile menu
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('mobileNav');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'CLOSE' : 'MENU';
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = 'MENU';
+  }));
+
+  // active section highlight — exactly one link at a time
+  const links = Array.from(document.querySelectorAll('.sidebar .nav-link'));
+  const map = {};
+  links.forEach(l => map[l.getAttribute('href').slice(1)] = l);
+  const sections = Array.from(document.querySelectorAll('section[id]')).filter(s => map[s.id]);
+
+  let ticking = false;
+  function setActive() {
+    ticking = false;
+    const line = window.innerHeight * 0.35;
+    let current = null;
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top <= line) current = s.id;
+    }
+    links.forEach(l => l.classList.remove('active'));
+    if (current) map[current].classList.add('active');
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(setActive); }
+  }, { passive: true });
+  setActive();
+</script>
+</body>
+</html>
